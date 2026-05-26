@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Script</title>
+  <style>
+    :root {
+      --ink: #17202f;
+      --muted: #647086;
+      --line: #d9e0ea;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --blue: #2364aa;
+      --green: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      line-height: 1.55;
+    }
+    header {
+      background: #101826;
+      color: white;
+      padding: 34px 5vw 28px;
+      border-bottom: 5px solid var(--green);
+    }
+    header a { color: #b9d9ff; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 5vw 54px; }
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 25px; }
+    h3 { margin: 22px 0 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    a { color: var(--blue); font-weight: 700; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    code {
+      background: #edf1f7;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.95em;
+    }
+    pre {
+      overflow: auto;
+      background: #111827;
+      color: #e5eefb;
+      border-radius: 8px;
+      padding: 18px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f5fa;
+      color: #36445a;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #17202f;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 5px 8px 5px 0;
+      font-size: 14px;
+    }
+    img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">Back to project index</a>
+    <h1>Python Script</h1>
+  </header>
+  <main>
+    <pre><code>from pathlib import Path
+import re
+import sqlite3
+
+import pandas as pd
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW_FILE = ROOT / &quot;data&quot; / &quot;raw&quot; / &quot;ecommerce_orders.xlsx&quot;
+PROCESSED_FILE = ROOT / &quot;data&quot; / &quot;processed&quot; / &quot;ecommerce_orders_clean.csv&quot;
+DB_FILE = ROOT / &quot;database&quot; / &quot;ecommerce_orders.db&quot;
+SQL_FILE = ROOT / &quot;sql&quot; / &quot;analysis_queries.sql&quot;
+RESULTS_DIR = ROOT / &quot;outputs&quot; / &quot;sql_results&quot;
+REPORT_FILE = ROOT / &quot;reports&quot; / &quot;executive_sql_insights.md&quot;
+
+
+def snake_case(name: str) -&gt; str:
+    name = re.sub(r&quot;(.)([A-Z][a-z]+)&quot;, r&quot;\1_\2&quot;, name)
+    name = re.sub(r&quot;([a-z0-9])([A-Z])&quot;, r&quot;\1_\2&quot;, name)
+    return re.sub(r&quot;[^a-zA-Z0-9]+&quot;, &quot;_&quot;, name).strip(&quot;_&quot;).lower()
+
+
+def load_and_clean() -&gt; pd.DataFrame:
+    df = pd.read_excel(RAW_FILE)
+    df.columns = [snake_case(col) for col in df.columns]
+    df[&quot;order_date&quot;] = pd.to_datetime(df[&quot;date&quot;]).dt.strftime(&quot;%Y-%m-%d&quot;)
+    df = df.drop(columns=[&quot;date&quot;])
+    df[&quot;coupon_code&quot;] = df[&quot;coupon_code&quot;].fillna(&quot;NO_COUPON&quot;)
+    df[&quot;calculated_total&quot;] = (df[&quot;quantity&quot;] * df[&quot;unit_price&quot;]).round(2)
+    df[&quot;price_check&quot;] = (df[&quot;calculated_total&quot;] - df[&quot;total_price&quot;]).round(2)
+    df = df.drop_duplicates()
+
+    ordered_cols = [
+        &quot;order_id&quot;,
+        &quot;order_date&quot;,
+        &quot;customer_id&quot;,
+        &quot;product&quot;,
+        &quot;quantity&quot;,
+        &quot;unit_price&quot;,
+        &quot;total_price&quot;,
+        &quot;calculated_total&quot;,
+        &quot;price_check&quot;,
+        &quot;shipping_address&quot;,
+        &quot;payment_method&quot;,
+        &quot;order_status&quot;,
+        &quot;tracking_number&quot;,
+        &quot;items_in_cart&quot;,
+        &quot;coupon_code&quot;,
+        &quot;referral_source&quot;,
+    ]
+    return df[ordered_cols]
+
+
+def split_sql_queries(sql_text: str) -&gt; list[tuple[str, str]]:
+    blocks = []
+    current_title = &quot;query&quot;
+    current_sql = []
+
+    for line in sql_text.splitlines():
+        if line.strip().startswith(&quot;--&quot;) and re.match(r&quot;--\s+\d+\.&quot;, line.strip()):
+            if current_sql:
+                blocks.append((current_title, &quot;\n&quot;.join(current_sql).strip()))
+                current_sql = []
+            current_title = re.sub(r&quot;^--\s+\d+\.\s*&quot;, &quot;&quot;, line.strip()).lower()
+            current_title = re.sub(r&quot;[^a-z0-9]+&quot;, &quot;_&quot;, current_title).strip(&quot;_&quot;)
+        elif not line.strip().startswith(&quot;--&quot;):
+            current_sql.append(line)
+
+    if current_sql:
+        blocks.append((current_title, &quot;\n&quot;.join(current_sql).strip()))
+    return [(title, query) for title, query in blocks if query]
+
+
+def run_queries(connection: sqlite3.Connection) -&gt; dict[str, pd.DataFrame]:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    sql_text = SQL_FILE.read_text(encoding=&quot;utf-8&quot;)
+    results = {}
+
+    for idx, (title, query) in enumerate(split_sql_queries(sql_text), start=1):
+        result = pd.read_sql_query(query, connection)
+        file_name = f&quot;{idx:02d}_{title}.csv&quot;
+        result.to_csv(RESULTS_DIR / file_name, index=False)
+        results[title] = result
+    return results
+
+
+def money(value: float) -&gt; str:
+    return f&quot;${value:,.2f}&quot;
+
+
+def write_report(df: pd.DataFrame, results: dict[str, pd.DataFrame]) -&gt; None:
+    product = results[&quot;revenue_and_volume_by_product&quot;].iloc[0]
+    channel = results[&quot;referral_source_performance&quot;].iloc[0]
+    status = results[&quot;order_status_performance&quot;].iloc[0]
+    high_value_count = len(df[df[&quot;total_price&quot;] &gt;= 2000])
+    completed = df[df[&quot;order_status&quot;].isin([&quot;Delivered&quot;, &quot;Shipped&quot;])]
+
+    text = f&quot;&quot;&quot;# Executive SQL Insights
+
+## Dataset Health
+
+- Orders analyzed: {len(df):,}
+- Unique customers: {df[&quot;customer_id&quot;].nunique():,}
+- Date range: {df[&quot;order_date&quot;].min()} to {df[&quot;order_date&quot;].max()}
+- Duplicate rows removed: 0
+- Missing coupon values were standardized as `NO_COUPON` so they can be grouped in SQL.
+
+## Commercial Findings
+
+1. **Top revenue product:** {product[&quot;product&quot;]} leads product revenue with {money(product[&quot;revenue&quot;])} across {int(product[&quot;orders&quot;]):,} orders.
+2. **Strongest acquisition channel:** {channel[&quot;referral_source&quot;]} produced {money(channel[&quot;revenue&quot;])} in revenue and {int(channel[&quot;orders&quot;]):,} orders.
+3. **Most frequent order status:** {status[&quot;order_status&quot;]} appears in {int(status[&quot;orders&quot;]):,} orders, worth {money(status[&quot;gross_revenue&quot;])} in gross revenue.
+4. **Completed revenue base:** delivered and shipped orders contribute {money(completed[&quot;total_price&quot;].sum())}, which is the cleanest revenue base for operational planning.
+5. **Premium order segment:** {high_value_count:,} orders are worth at least $2,000, making them useful for retention and service-quality prioritization.
+
+## Recommendation
+
+Focus the next business review on the top product-channel combinations, then compare completed revenue against cancelled and returned order value. This turns SQL output into a practical decision tool: where to push marketing, where to protect fulfillment, and where revenue is leaking before completion.
+
+## Generated SQL Outputs
+
+CSV result files are saved in `outputs/sql_results/`.
+&quot;&quot;&quot;
+    REPORT_FILE.write_text(text, encoding=&quot;utf-8&quot;)
+
+
+def main() -&gt; None:
+    for folder in [PROCESSED_FILE.parent, DB_FILE.parent, RESULTS_DIR, REPORT_FILE.parent]:
+        folder.mkdir(parents=True, exist_ok=True)
+
+    df = load_and_clean()
+    df.to_csv(PROCESSED_FILE, index=False)
+
+    with sqlite3.connect(DB_FILE) as connection:
+        df.to_sql(&quot;orders&quot;, connection, if_exists=&quot;replace&quot;, index=False)
+        results = run_queries(connection)
+
+    write_report(df, results)
+    print(f&quot;Prepared {len(df):,} rows, ran {len(results)} SQL queries, and wrote {REPORT_FILE}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+
+</code></pre>
+  </main>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README</title>
+  <style>
+    :root {
+      --ink: #17202f;
+      --muted: #647086;
+      --line: #d9e0ea;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --blue: #2364aa;
+      --green: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      line-height: 1.55;
+    }
+    header {
+      background: #101826;
+      color: white;
+      padding: 34px 5vw 28px;
+      border-bottom: 5px solid var(--green);
+    }
+    header a { color: #b9d9ff; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 5vw 54px; }
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 25px; }
+    h3 { margin: 22px 0 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    a { color: var(--blue); font-weight: 700; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    code {
+      background: #edf1f7;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.95em;
+    }
+    pre {
+      overflow: auto;
+      background: #111827;
+      color: #e5eefb;
+      border-radius: 8px;
+      padding: 18px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f5fa;
+      color: #36445a;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #17202f;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 5px 8px 5px 0;
+      font-size: 14px;
+    }
+    img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">Back to project index</a>
+    <h1>README</h1>
+  </header>
+  <main>
+    <h2>Data Analytics Project 3: SQL Data Analysis</h2>
+<p>This repository completes DecodeLabs Data Analytics Project 3 using SQL to turn an ecommerce orders dataset into business-ready insights.</p>
+<h2>Project Goal</h2>
+<p>Use SQL queries to extract insights from a dataset with:</p>
+<ul>
+<li><code>SELECT</code> queries</li>
+<li><code>WHERE</code> filtering</li>
+<li><code>ORDER BY</code> sorting</li>
+<li><code>GROUP BY</code> analysis</li>
+<li>Aggregations such as <code>COUNT</code>, <code>SUM</code>, and <code>AVG</code></li>
+</ul>
+<h2>Dataset</h2>
+<p>File: <code>data/raw/ecommerce_orders.xlsx</code></p>
+<p>Format: Excel workbook</p>
+<p>Rows: 1,200 ecommerce order records</p>
+<p>Main fields: order date, product, quantity, unit price, payment method, order status, coupon code, referral source, and total price.</p>
+<h2>Repository Structure</h2>
+<pre><code>data-analytics-project-3-sql/
+  data/
+    raw/ecommerce_orders.xlsx
+    processed/ecommerce_orders_clean.csv
+  database/ecommerce_orders.db
+  outputs/sql_results/
+  reports/executive_sql_insights.md
+  sql/analysis_queries.sql
+  src/run_sql_analysis.py
+  README.md
+  requirements.txt</code></pre>
+<h2>How to Run</h2>
+<pre><code>pip install -r requirements.txt
+python src/run_sql_analysis.py</code></pre>
+<p>The script creates a SQLite database, runs the SQL questions in <code>sql/analysis_queries.sql</code>, exports result CSVs, and writes a concise insight report.</p>
+<h2>Investor-Facing Insight</h2>
+<p>The strongest commercial signal in this dataset is that revenue is shaped by product mix, order status, and acquisition channel. The project does not only answer SQL questions; it shows how SQL can support practical decisions around merchandising, campaign focus, customer checkout behavior, and order completion.</p>
+  </main>
+</body>
+</html>

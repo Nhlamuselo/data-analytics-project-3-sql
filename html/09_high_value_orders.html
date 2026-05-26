@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 High Value Orders</title>
+  <style>
+    :root {
+      --ink: #17202f;
+      --muted: #647086;
+      --line: #d9e0ea;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --blue: #2364aa;
+      --green: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      line-height: 1.55;
+    }
+    header {
+      background: #101826;
+      color: white;
+      padding: 34px 5vw 28px;
+      border-bottom: 5px solid var(--green);
+    }
+    header a { color: #b9d9ff; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 5vw 54px; }
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 25px; }
+    h3 { margin: 22px 0 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    a { color: var(--blue); font-weight: 700; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    code {
+      background: #edf1f7;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.95em;
+    }
+    pre {
+      overflow: auto;
+      background: #111827;
+      color: #e5eefb;
+      border-radius: 8px;
+      padding: 18px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f5fa;
+      color: #36445a;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #17202f;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 5px 8px 5px 0;
+      font-size: 14px;
+    }
+    img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">Back to project index</a>
+    <h1>09 High Value Orders</h1>
+  </header>
+  <main>
+    <table><thead><tr><th>order_id</th><th>order_date</th><th>customer_id</th><th>product</th><th>quantity</th><th>unit_price</th><th>total_price</th><th>payment_method</th><th>referral_source</th></tr></thead><tbody><tr><td>ORD200789</td><td>2023-08-17</td><td>C57276</td><td>Tablet</td><td>5</td><td>691.28</td><td>3456.4</td><td>Online</td><td>Email</td></tr><tr><td>ORD201122</td><td>2023-06-07</td><td>C38840</td><td>Monitor</td><td>5</td><td>678.19</td><td>3390.95</td><td>Online</td><td>Facebook</td></tr><tr><td>ORD200632</td><td>2023-05-02</td><td>C67260</td><td>Laptop</td><td>5</td><td>678.16</td><td>3390.8</td><td>Gift Card</td><td>Facebook</td></tr><tr><td>ORD200469</td><td>2023-11-26</td><td>C13877</td><td>Chair</td><td>5</td><td>676.98</td><td>3384.9</td><td>Cash</td><td>Facebook</td></tr><tr><td>ORD200328</td><td>2023-02-28</td><td>C18404</td><td>Tablet</td><td>5</td><td>674.04</td><td>3370.2</td><td>Online</td><td>Google</td></tr><tr><td>ORD200107</td><td>2023-03-27</td><td>C16775</td><td>Printer</td><td>5</td><td>670.75</td><td>3353.75</td><td>Gift Card</td><td>Instagram</td></tr><tr><td>ORD200326</td><td>2024-07-01</td><td>C65986</td><td>Laptop</td><td>5</td><td>670.48</td><td>3352.4</td><td>Gift Card</td><td>Facebook</td></tr><tr><td>ORD201065</td><td>2023-10-30</td><td>C47778</td><td>Printer</td><td>5</td><td>666.8</td><td>3334.0</td><td>Debit Card</td><td>Referral</td></tr><tr><td>ORD201031</td><td>2023-02-28</td><td>C59183</td><td>Phone</td><td>5</td><td>664.51</td><td>3322.55</td><td>Debit Card</td><td>Email</td></tr><tr><td>ORD200463</td><td>2023-05-26</td><td>C25276</td><td>Laptop</td><td>5</td><td>662.78</td><td>3313.9</td><td>Debit Card</td><td>Instagram</td></tr><tr><td>ORD200361</td><td>2024-06-29</td><td>C53464</td><td>Printer</td><td>5</td><td>659.85</td><td>3299.25</td><td>Credit Card</td><td>Facebook</td></tr><tr><td>ORD200367</td><td>2024-04-25</td><td>C13108</td><td>Laptop</td><td>5</td><td>658.77</td><td>3293.85</td><td>Gift Card</td><td>Instagram</td></tr><tr><td>ORD200837</td><td>2025-06-14</td><td>C88029</td><td>Chair</td><td>5</td><td>655.55</td><td>3277.75</td><td>Online</td><td>Email</td></tr><tr><td>ORD200527</td><td>2024-08-19</td><td>C27202</td><td>Chair</td><td>5</td><td>653.47</td><td>3267.35</td><td>Credit Card</td><td>Referral</td></tr><tr><td>ORD200768</td><td>2023-09-04</td><td>C35987</td><td>Tablet</td><td>5</td><td>653.46</td><td>3267.3</td><td>Cash</td><td>Email</td></tr><tr><td>ORD200889</td><td>2024-10-27</td><td>C36725</td><td>Monitor</td><td>5</td><td>650.72</td><td>3253.6</td><td>Credit Card</td><td>Email</td></tr><tr><td>ORD200540</td><td>2024-01-29</td><td>C87281</td><td>Laptop</td><td>5</td><td>648.65</td><td>3243.25</td><td>Online</td><td>Referral</td></tr><tr><td>ORD200802</td><td>2024-02-17</td><td>C84331</td><td>Chair</td><td>5</td><td>644.64</td><td>3223.2</td><td>Gift Card</td><td>Email</td></tr><tr><td>ORD200957</td><td>2023-01-12</td><td>C73575</td><td>Monitor</td><td>5</td><td>643.89</td><td>3219.45</td><td>Cash</td><td>Facebook</td></tr><tr><td>ORD200086</td><td>2024-06-19</td><td>C88205</td><td>Printer</td><td>5</td><td>643.03</td><td>3215.15</td><td>Online</td><td>Referral</td></tr><tr><td>ORD200221</td><td>2024-02-23</td><td>C93473</td><td>Tablet</td><td>5</td><td>639.37</td><td>3196.85</td><td>Debit Card</td><td>Google</td></tr><tr><td>ORD200967</td><td>2025-05-06</td><td>C52879</td><td>Tablet</td><td>5</td><td>638.92</td><td>3194.6</td><td>Credit Card</td><td>Google</td></tr><tr><td>ORD200296</td><td>2024-06-19</td><td>C48453</td><td>Desk</td><td>5</td><td>638.8</td><td>3194.0</td><td>Debit Card</td><td>Referral</td></tr><tr><td>ORD201079</td><td>2024-06-20</td><td>C89979</td><td>Phone</td><td>5</td><td>634.0</td><td>3170.0</td><td>Gift Card</td><td>Email</td></tr><tr><td>ORD200364</td><td>2023-11-24</td><td>C85282</td><td>Phone</td><td>5</td><td>628.74</td><td>3143.7</td><td>Cash</td><td>Facebook</td></tr></tbody></table>
+  </main>
+</body>
+</html>

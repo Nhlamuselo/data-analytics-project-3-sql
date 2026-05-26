@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 Preview The First Orders</title>
+  <style>
+    :root {
+      --ink: #17202f;
+      --muted: #647086;
+      --line: #d9e0ea;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --blue: #2364aa;
+      --green: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      line-height: 1.55;
+    }
+    header {
+      background: #101826;
+      color: white;
+      padding: 34px 5vw 28px;
+      border-bottom: 5px solid var(--green);
+    }
+    header a { color: #b9d9ff; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.05; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 5vw 54px; }
+    section, .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 25px; }
+    h3 { margin: 22px 0 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    a { color: var(--blue); font-weight: 700; }
+    ul, ol { padding-left: 24px; }
+    li { margin: 6px 0; }
+    code {
+      background: #edf1f7;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.95em;
+    }
+    pre {
+      overflow: auto;
+      background: #111827;
+      color: #e5eefb;
+      border-radius: 8px;
+      padding: 18px;
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f5fa;
+      color: #36445a;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #17202f;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 5px 8px 5px 0;
+      font-size: 14px;
+    }
+    img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">Back to project index</a>
+    <h1>01 Preview The First Orders</h1>
+  </header>
+  <main>
+    <table><thead><tr><th>order_id</th><th>order_date</th><th>customer_id</th><th>product</th><th>quantity</th><th>unit_price</th><th>total_price</th><th>order_status</th></tr></thead><tbody><tr><td>ORD200112</td><td>2023-01-01</td><td>C81366</td><td>Monitor</td><td>1</td><td>410.6</td><td>410.6</td><td>Cancelled</td></tr><tr><td>ORD200236</td><td>2023-01-01</td><td>C14847</td><td>Monitor</td><td>1</td><td>318.81</td><td>318.81</td><td>Pending</td></tr><tr><td>ORD200848</td><td>2023-01-01</td><td>C54675</td><td>Chair</td><td>2</td><td>645.85</td><td>1291.7</td><td>Shipped</td></tr><tr><td>ORD200373</td><td>2023-01-02</td><td>C60178</td><td>Laptop</td><td>3</td><td>341.15</td><td>1023.45</td><td>Pending</td></tr><tr><td>ORD200645</td><td>2023-01-02</td><td>C82990</td><td>Laptop</td><td>2</td><td>150.05</td><td>300.1</td><td>Cancelled</td></tr><tr><td>ORD200881</td><td>2023-01-03</td><td>C59579</td><td>Tablet</td><td>2</td><td>448.85</td><td>897.7</td><td>Pending</td></tr><tr><td>ORD200000</td><td>2023-01-04</td><td>C72649</td><td>Monitor</td><td>5</td><td>570.62</td><td>2853.1</td><td>Shipped</td></tr><tr><td>ORD200698</td><td>2023-01-04</td><td>C44366</td><td>Laptop</td><td>2</td><td>388.22</td><td>776.44</td><td>Delivered</td></tr><tr><td>ORD200371</td><td>2023-01-05</td><td>C59752</td><td>Phone</td><td>5</td><td>307.76</td><td>1538.8</td><td>Pending</td></tr><tr><td>ORD200491</td><td>2023-01-05</td><td>C98168</td><td>Phone</td><td>5</td><td>420.7</td><td>2103.5</td><td>Pending</td></tr></tbody></table>
+  </main>
+</body>
+</html>
