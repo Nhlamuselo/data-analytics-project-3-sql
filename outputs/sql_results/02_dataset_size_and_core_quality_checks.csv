@@ -1,0 +1,2 @@
+total_orders,unique_orders,unique_customers,first_order_date,last_order_date,orders_without_coupon
+1200,1200,1189,2023-01-01,2025-06-30,309
